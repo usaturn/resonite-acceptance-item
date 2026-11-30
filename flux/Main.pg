@@ -1,4 +1,8 @@
 module Main
+
+in Equipped: bool
+out BeamIntensity: float
+
 where {
-    "Hello from resoloop!"->display
+    BeamIntensity = if Equipped then 3.0 else 0.0;
 }

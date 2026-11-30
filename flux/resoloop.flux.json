@@ -1,14 +1,18 @@
 {
   "schemaVersion": "1",
   "projectDirectory": ".",
-  "parent": "$slot:root",
+  "parent": "$slot:logic",
   "worldState": "../.resoloop/state/item-resonite-acceptance-item-main.json",
   "deployState": "../.resoloop/flux-state/main.json",
   "modules": [
     {
       "name": "main",
       "source": "Main.pg",
-      "module": "Main"
+      "module": "Main",
+      "bindings": {
+        "Equipped": { "target": "$member:hand-tool.Equipped", "mode": "source" },
+        "BeamIntensity": { "target": "$member:beam.Intensity", "mode": "drive" }
+      }
     }
   ]
 }
