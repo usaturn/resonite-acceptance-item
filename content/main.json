@@ -37,12 +37,6 @@
         "LightType": "Spot", "Range": 4, "SpotAngle": 45, "Color": [1, 0.91, 0.73, 1]
       } }
     ] },
-    { "slot": { "key": "left-grip", "name": "Left grip", "position": [-0.013, 0, -0.025] }, "components": [
-      { "key": "left-pose", "type": "FrooxEngine.GripPoseReference", "fields": { "HandSide": "Left", "TipReference": "$slot:tip" } }
-    ] },
-    { "slot": { "key": "right-grip", "name": "Right grip", "position": [0.013, 0, -0.025] }, "components": [
-      { "key": "right-pose", "type": "FrooxEngine.GripPoseReference", "fields": { "HandSide": "Right", "TipReference": "$slot:tip" } }
-    ] },
     { "slot": { "key": "logic", "name": "Lamp control" } }
   ],
   "cameras": {
