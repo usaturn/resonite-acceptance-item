@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1",
+  "ownership": {"key": "item-resonite-acceptance-item-main"},
+  "slot": {"key": "root", "name": "resonite-acceptance-item", "parent": "Root"},
+  "components": [
+    {"type": "FrooxEngine.ObjectRoot"},
+    {"type": "FrooxEngine.Grabbable"}
+  ]
+}
