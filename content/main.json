@@ -1,9 +1,45 @@
 {
   "schemaVersion": "1",
-  "ownership": {"key": "item-resonite-acceptance-item-main"},
-  "slot": {"key": "root", "name": "resonite-acceptance-item", "parent": "Root"},
+  "ownership": { "key": "item-resonite-acceptance-item-main" },
+  "slot": {
+    "key": "root", "name": "ResoLoop_Test_SurveyLamp", "parent": "Root",
+    "position": [0.55, 1.15, 1.35], "managedFields": [], "runtimeRelocatable": true
+  },
   "components": [
-    {"type": "FrooxEngine.ObjectRoot"},
-    {"type": "FrooxEngine.Grabbable"}
-  ]
+    { "key": "object", "type": "FrooxEngine.ObjectRoot" },
+    { "key": "grab", "type": "FrooxEngine.Grabbable", "fields": { "Scalable": false } },
+    {
+      "key": "hand-tool", "type": "FrooxEngine.RawDataTool", "identityFields": ["EquipName"],
+      "fields": {
+        "EquipName": "Survey Lamp",
+        "TipReference": "$slot:tip",
+        "LocalTipReference": "$slot:tip",
+        "UseLaser": false
+      }
+    },
+    { "key": "grip-collider", "type": "FrooxEngine.BoxCollider", "fields": { "Size": [0.065, 0.065, 0.22] } },
+    { "key": "body-mesh", "type": "FrooxEngine.BoxMesh", "fields": { "Size": [0.065, 0.065, 0.22] } },
+    { "key": "body-renderer", "type": "FrooxEngine.MeshRenderer", "fields": { "Mesh": "$component:body-mesh", "Materials": ["$component:enamel"] } }
+  ],
+  "children": [
+    { "slot": { "key": "enamel-slot", "name": "Teal enamel" }, "components": [
+      { "key": "enamel", "type": "FrooxEngine.PBS_Metallic", "fields": { "AlbedoColor": [0.055, 0.32, 0.33, 1], "Metallic": 0.24, "Smoothness": 0.4 } }
+    ] },
+    { "slot": { "key": "lens-slot", "name": "Lens glass" }, "components": [
+      { "key": "glass", "type": "FrooxEngine.PBS_Metallic", "fields": { "AlbedoColor": [1, 0.84, 0.45, 1], "EmissiveColor": [0.45, 0.29, 0.06, 1], "Smoothness": 0.65 } }
+    ] },
+    { "slot": { "key": "lens", "name": "Amber lens", "position": [0, 0, 0.113] }, "components": [
+      { "key": "lens-mesh", "type": "FrooxEngine.BoxMesh", "fields": { "Size": [0.054, 0.054, 0.008] } },
+      { "type": "FrooxEngine.MeshRenderer", "fields": { "Mesh": "$component:lens-mesh", "Materials": ["$component:glass"] } }
+    ] },
+    { "slot": { "key": "tip", "name": "Beam", "position": [0, 0, 0.13] }, "components": [
+      { "key": "beam", "type": "FrooxEngine.Light", "initialFields": { "Intensity": 0 }, "fields": {
+        "LightType": "Spot", "Range": 4, "SpotAngle": 45, "Color": [1, 0.91, 0.73, 1]
+      } }
+    ] },
+    { "slot": { "key": "logic", "name": "Lamp control" } }
+  ],
+  "cameras": {
+    "lamp": { "position": [0.84, 1.38, 1.77], "target": [0.55, 1.15, 1.35], "fieldOfView": 34, "width": 960, "height": 720 }
+  }
 }
